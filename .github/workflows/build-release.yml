@@ -7,7 +7,7 @@ on:
       tag_name:
         description: Release tag to upload to
         required: true
-        default: v1.1.1
+        default: v1.1.2
   release:
     types: [published]
 
@@ -28,13 +28,23 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pyinstaller pillow
 
-      - name: Build app
-        run: pyinstaller --noconfirm --clean --windowed --onedir --name "Warriors Library" --collect-all PIL warriors_library.py
+      - name: Build Windows executable
+        run: |
+          pyinstaller --noconfirm --clean --windowed --onedir --name "Warriors Library" --collect-all PIL warriors_library.py
 
-      - name: Package app
+      - name: Verify executable
         shell: pwsh
         run: |
-          Compress-Archive -Path "dist/Warriors Library/*" -DestinationPath "Warriors-Library-win64.zip"
+          $exe = "dist/Warriors Library/Warriors Library.exe"
+          if (!(Test-Path $exe)) {
+            throw "Windows executable was not created!"
+          }
+          Write-Host "Executable successfully created."
+
+      - name: Package Windows app
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist/Warriors Library" -DestinationPath "Warriors-Library-win64.zip"
           $hash = (Get-FileHash "Warriors-Library-win64.zip" -Algorithm SHA256).Hash
           "$hash  Warriors-Library-win64.zip" | Set-Content -Encoding ascii "Warriors-Library-win64.sha256"
 
