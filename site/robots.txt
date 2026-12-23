@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sty2606-gif.github.io/warriors-library/sitemap.xml
