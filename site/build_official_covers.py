@@ -83,13 +83,21 @@ if html:
         try:
             page_html=fetch(page).decode("utf-8","ignore")
             exact=[]
-            # Prefer the page's OpenGraph image: the official book page exposes
-            # its primary cover there even when the visible card has no <img>.
-            for mm in re.finditer(r"<meta\b[^>]*?(?:property|name)=[\"'](?:og:image|twitter:image)[\"'][^>]*?content=[\"']([^\"']+)[\"'][^>]*>",page_html,re.I|re.S):
-                exact.append(absolute_image(mm.group(1)))
-            # Also support the attribute order used by some WordPress templates.
-            for mm in re.finditer(r"<meta\b[^>]*?content=[\"']([^\"']+)[\"'][^>]*?(?:property|name)=[\"'](?:og:image|twitter:image)[\"']",page_html,re.I|re.S):
-                exact.append(absolute_image(mm.group(1)))
+            # Read OpenGraph/Twitter image metadata with HTMLParser so attribute
+            # order and quoting style cannot break the scraper.
+            class MetaParser(HTMLParser):
+                def __init__(self):
+                    super().__init__(); self.images=[]
+                def handle_starttag(self,tag,attrs):
+                    if tag.lower() != "meta": return
+                    a={k.lower():v for k,v in attrs}
+                    key=(a.get("property") or a.get("name") or "").lower()
+                    val=a.get("content")
+                    if val and key in ("og:image","twitter:image"):
+                        self.images.append(val)
+            mp=MetaParser(); mp.feed(page_html)
+            for val in mp.images:
+                exact.append(absolute_image(val))
             pp=Parser(); pp.feed(page_html)
             for title,href,img in pp.records:
                 if norm(title)==norm(name):
