@@ -75,6 +75,27 @@ if html:
             out_urls[name]=hits[0]
             if len(hits)>1: out_urls[name+"::__candidates__"]=json.dumps(hits)
 
+    # The official catalogue renders many main-series cards without image tags.
+    # Fetch each missing book page and use the exact title-matching cover image.
+    missing=[n for n in names if n not in out_urls]
+    for name in missing:
+        page="https://warriorcats.com/books/"+slug(name)
+        try:
+            page_html=fetch(page).decode("utf-8","ignore")
+            exact=[]
+            for m in re.finditer(r'<img\\b[^>]*?\\balt=["\\']([^"\\']+)["\\'][^>]*>',page_html,re.I|re.S):
+                if norm(m.group(1))==norm(name):
+                    tag=m.group(0)
+                    for key in ("src","data-src","data-lazy-src","data-original"):
+                        mm=re.search(r'\\b'+key+r'=["\\']([^"\\']+)["\\']',tag,re.I)
+                        if mm: exact.append(absolute_image(mm.group(1)))
+            exact=list(dict.fromkeys(exact))
+            if exact:
+                out_urls[name]=exact[0]
+                if len(exact)>1: out_urls[name+"::__candidates__"]=json.dumps(exact)
+        except Exception as e:
+            print("Book page fetch failed:",name,page,e)
+
 local={}
 for name,url in out_urls.items():
     if name.endswith("::__candidates__"): continue
