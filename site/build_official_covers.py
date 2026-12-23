@@ -102,18 +102,21 @@ if html:
             for title,href,img in pp.records:
                 if norm(title)==norm(name):
                     exact.append(absolute_image(img))
-            # The official book page puts the actual cover behind an <a>
-            # link, while the image itself may use lazy-loading attributes.
-            # Grab image links from the section immediately after this book's
-            # H1 and before the BOOK QUOTE section; the first upload image is
-            # the official flat cover.
-            h1=re.search(r'<h1[^>]*>\\s*'+re.escape(name)+r'\\s*</h1>(.*?)(?:BOOK QUOTE|<h[1-6])',page_html,re.I|re.S)
-            section=h1.group(1) if h1 else page_html
-            for mm in re.finditer(r"""(?:href|src|data-src|data-lazy-src|data-original)=[\"'](https?://warriorcats\\.com/wp-content/uploads/[^"']+\\.(?:png|jpe?g|webp))(?:[?][^"']*)?[\"']""",section,re.I):
-                exact.append(mm.group(1))
-            # Also handle relative WordPress upload URLs.
-            for mm in re.finditer(r"""(?:href|src|data-src|data-lazy-src|data-original)=[\"'](/wp-content/uploads/[^"']+\\.(?:png|jpe?g|webp))(?:[?][^"']*)?[\"']""",section,re.I):
-                exact.append(absolute_image(mm.group(1)))
+            # The official page places its hero artwork links BEFORE the H1.
+            # The first upload is often a wide banner; the last upload before
+            # the book title is the actual front cover shown on the book page.
+            h1_match=re.search(r"<h1\\b",page_html,re.I)
+            hero_html=page_html[:h1_match.start()] if h1_match else page_html
+            hero_media=[]
+            href_pattern=re.compile(r"""href\\s*=\\s*["'](https?://warriorcats\\.com/wp-content/uploads/[^"']+\\.(?:png|jpe?g|webp))(?:\\?[^"']*)?["']""",re.I)
+            for media_url in href_pattern.findall(hero_html):
+                hero_media.append(media_url)
+            relative_pattern=re.compile(r"""href\\s*=\\s*["'](/wp-content/uploads/[^"']+\\.(?:png|jpe?g|webp))(?:\\?[^"']*)?["']""",re.I)
+            for media_url in relative_pattern.findall(hero_html):
+                hero_media.append(absolute_image(media_url))
+            hero_media=list(dict.fromkeys(hero_media))
+            if hero_media:
+                exact.insert(0,hero_media[-1])
             # Last resort: collect image URLs from the page and choose cover-like
             # WordPress uploads, excluding logos/icons.
             if not exact:
