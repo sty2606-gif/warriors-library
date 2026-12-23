@@ -16,7 +16,8 @@ class Parser(HTMLParser):
         if tag == "a":
             self.current.append({"href": a.get("href"), "texts": [], "imgs": []})
         elif tag == "img" and self.current:
-            src = a.get("src") or a.get("data-src") or a.get("data-lazy-src")
+            src = (a.get("src") or a.get("data-src") or a.get("data-lazy-src")
+                   or a.get("data-original") or a.get("data-image"))
             if not src and a.get("srcset"):
                 src = a["srcset"].split(",")[0].strip().split(" ")[0]
             self.current[-1]["imgs"].append(src)
@@ -47,19 +48,19 @@ for url in URLS:
         print("Catalogue fetch failed:", url, e)
 
 if html is None:
-    open("official-covers.js", "w", encoding="utf-8").write(
+    print("No live catalogue source available; keeping existing fallback cover map.")
+    open("site/official-covers.js", "w", encoding="utf-8").write(
         "window.WARRIORS_OFFICIAL_COVERS={};\n"
     )
-    print("No live catalogue source available; using existing fallback cover map.")
     raise SystemExit(0)
 
 p = Parser()
 p.feed(html)
 
 names = []
-for filename in ("data.js", "index.html"):
+for filename in ("site/data.js", "site/index.html"):
     data = open(filename, encoding="utf-8").read()
-    for m in re.finditer(r'"([^"]+)"', data):
+    for m in re.finditer(r'["\']([^"\']+)["\']', data):
         s = m.group(1)
         if len(s) > 2 and s not in names:
             names.append(s)
@@ -81,7 +82,7 @@ for name in names:
             image = "https://" + image[7:]
         out[name] = image
 
-with open("official-covers.js", "w", encoding="utf-8") as f:
+with open("site/official-covers.js", "w", encoding="utf-8") as f:
     f.write("window.WARRIORS_OFFICIAL_COVERS=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 print(f"Matched {len(out)} official catalogue covers.")
