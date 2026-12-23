@@ -76,19 +76,17 @@ if html:
             if len(hits)>1: out_urls[name+"::__candidates__"]=json.dumps(hits)
 
     # The official catalogue renders many main-series cards without image tags.
-    # Fetch each missing book page and use the exact title-matching cover image.
+    # Fetch each missing book page and parse its image links using the same robust parser.
     missing=[n for n in names if n not in out_urls]
     for name in missing:
         page="https://warriorcats.com/books/"+slug(name)
         try:
             page_html=fetch(page).decode("utf-8","ignore")
+            pp=Parser(); pp.feed(page_html)
             exact=[]
-            for m in re.finditer(r"""<img\b[^>]*?\balt=["']([^"']+)["'][^>]*>""",page_html,re.I|re.S):
-                if norm(m.group(1))==norm(name):
-                    tag=m.group(0)
-                    for key in ("src","data-src","data-lazy-src","data-original"):
-                        mm=re.search(r"""\b"""+key+r"""=["']([^"']+)["']""",tag,re.I)
-                        if mm: exact.append(absolute_image(mm.group(1)))
+            for title,href,img in pp.records:
+                if norm(title)==norm(name):
+                    exact.append(absolute_image(img))
             exact=list(dict.fromkeys(exact))
             if exact:
                 out_urls[name]=exact[0]
