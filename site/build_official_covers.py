@@ -109,10 +109,10 @@ if html:
             # the official flat cover.
             h1=re.search(r'<h1[^>]*>\\s*'+re.escape(name)+r'\\s*</h1>(.*?)(?:BOOK QUOTE|<h[1-6])',page_html,re.I|re.S)
             section=h1.group(1) if h1 else page_html
-            for mm in re.finditer(r'(?:href|src|data-src|data-lazy-src|data-original)=[\"\\'](https?://warriorcats\\.com/wp-content/uploads/[^"\\']+\\.(?:png|jpe?g|webp))(?:[?][^"\\']*)?[\"\\']',section,re.I):
+            for mm in re.finditer(r"""(?:href|src|data-src|data-lazy-src|data-original)=[\"'](https?://warriorcats\\.com/wp-content/uploads/[^"']+\\.(?:png|jpe?g|webp))(?:[?][^"']*)?[\"']""",section,re.I):
                 exact.append(mm.group(1))
             # Also handle relative WordPress upload URLs.
-            for mm in re.finditer(r'(?:href|src|data-src|data-lazy-src|data-original)=[\"\\'](/wp-content/uploads/[^"\\']+\\.(?:png|jpe?g|webp))(?:[?][^"\\']*)?[\"\\']',section,re.I):
+            for mm in re.finditer(r"""(?:href|src|data-src|data-lazy-src|data-original)=[\"'](/wp-content/uploads/[^"']+\\.(?:png|jpe?g|webp))(?:[?][^"']*)?[\"']""",section,re.I):
                 exact.append(absolute_image(mm.group(1)))
             # Last resort: collect image URLs from the page and choose cover-like
             # WordPress uploads, excluding logos/icons.
