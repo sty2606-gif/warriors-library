@@ -36,19 +36,19 @@ const CATS=[
  {"name":"Cinderheart","clan":"ThunderClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"cinderheart"},
  {"name":"Lionblaze","clan":"ThunderClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"lionblaze"},
  {"name":"Alderheart","clan":"ThunderClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"alderheart"},
- {"name":"Jayfeather","clan":"ThunderClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"jayfeather"},
+ {"name":"Jayfeather","clan":"ThunderClan","rank":"Medicine cat","eyes":"Clouded blue","coat":"Gray tabby tom","traits":["Sarcastic","Perceptive","Independent","Dedicated"],"relationships":["Littermates: Lionblaze and Hollyleaf"],"description":"A sharp-witted ThunderClan medicine cat with a strong sense of duty.","slug":"jayfeather"}
  {"name":"Ivypool","clan":"ThunderClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"ivypool"},
- {"name":"Squirrelstar","clan":"ThunderClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"squirrelflight"},
+ {"name":"Squirrelstar","clan":"ThunderClan","rank":"Leader","eyes":"Green","coat":"Dark ginger she-cat","traits":["Energetic","Headstrong","Loyal","Caring"],"relationships":["Mate: Bramblestar"],"description":"A spirited ThunderClan cat known for her determination and fierce loyalty.","slug":"squirrelflight"}
  {"name":"Spireclaw","clan":"ShadowClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"spireclaw"},
  {"name":"Lightleap","clan":"ShadowClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"lightleap"},
  {"name":"Blazefire","clan":"ShadowClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"blazefire"},
  {"name":"Fringewhisker","clan":"ShadowClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"fringewhisker"},
- {"name":"Dovewing","clan":"ShadowClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"dovewing"},
+ {"name":"Dovewing","clan":"ShadowClan","rank":"Warrior","eyes":"Pale green","coat":"Pale gray she-cat","traits":["Sensitive","Loyal","Perceptive","Courageous"],"relationships":["Mate: Tigerheart"],"description":"A perceptive cat whose story spans changing Clan loyalties and family ties.","slug":"dovewing"}
  {"name":"Tawnypelt","clan":"ShadowClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"tawnypelt"},
  {"name":"Shadowsight","clan":"ShadowClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"shadowsight"},
  {"name":"Puddleshine","clan":"ShadowClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"puddleshine"},
  {"name":"Cloverfoot","clan":"ShadowClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"cloverfoot"},
- {"name":"Tigerstar","clan":"ShadowClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"tigerstar"},
+ {"name":"Tigerstar","clan":"ShadowClan / StarClan listing","rank":"Former ThunderClan warrior; ShadowClan leader","eyes":"Amber","coat":"Dark brown tabby tom","traits":["Ambitious","Intimidating","Cunning"],"relationships":["Former mentor: Thistleclaw"],"description":"A powerful and controversial cat whose ambition shapes many Clan histories.","slug":"tigerstar"}
  {"name":"Rootspring","clan":"SkyClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"rootspring"},
  {"name":"Violetshine","clan":"SkyClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"violetshine"},
  {"name":"Tree","clan":"SkyClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"tree"},
@@ -61,23 +61,23 @@ const CATS=[
  {"name":"Nightcloud","clan":"WindClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"nightcloud"},
  {"name":"Whistlebreeze","clan":"WindClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"whistlebreeze"},
  {"name":"Kestrelflight","clan":"WindClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"kestrelflight"},
- {"name":"Crowfeather","clan":"WindClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"crowfeather"},
+ {"name":"Crowfeather","clan":"WindClan","rank":"Warrior","eyes":"Blue","coat":"Dark gray tom","traits":["Reserved","Proud","Determined"],"relationships":["Clan: WindClan"],"description":"A guarded and independent WindClan warrior with a complicated history.","slug":"crowfeather"}
  {"name":"Harestar","clan":"WindClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"harestar"},
  {"name":"Podlight","clan":"RiverClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"podlight"},
  {"name":"Frostdawn","clan":"RiverClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"frostdawn"},
- {"name":"Mothwing","clan":"RiverClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"mothwing"},
+ {"name":"Mothwing","clan":"RiverClan","rank":"Medicine cat","eyes":"Amber","coat":"Golden tabby she-cat","traits":["Practical","Independent","Caring","Resourceful"],"relationships":["Clan: RiverClan"],"description":"A practical RiverClan medicine cat known for her skill and independent judgement.","slug":"mothwing"}
  {"name":"Owlnose","clan":"RiverClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"owlnose"},
  {"name":"Icestar","clan":"RiverClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"icestar"},
  {"name":"Brambleclaw","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"brambleclaw"},
  {"name":"Harelight","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"harelight"},
  {"name":"Mistystar","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"mistystar"},
  {"name":"Reedwhisker","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"reedwhisker"},
- {"name":"Graystripe","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"graystripe"},
+ {"name":"Graystripe","clan":"ThunderClan / StarClan","rank":"Warrior; later elder","eyes":"Amber","coat":"Long-haired gray fur","traits":["Friendly","Loyal","Good-humoured","Courageous"],"relationships":["Close friend: Firestar"],"description":"A sociable and loyal ThunderClan cat known for his close friendship with Firestar.","slug":"graystripe"}
  {"name":"Willowshine","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"willowshine"},
  {"name":"Berrynose","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"berrynose"},
  {"name":"Stemleaf","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"stemleaf"},
  {"name":"Millie","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"millie"},
- {"name":"Leafpool","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"leafpool"},
+ {"name":"Leafpool","clan":"ThunderClan / StarClan","rank":"Medicine cat","eyes":"Amber","coat":"Brown tabby she-cat","traits":["Gentle","Thoughtful","Compassionate","Dedicated"],"relationships":["Sister: Squirrelflight"],"description":"A thoughtful medicine cat guided by compassion and a deep commitment to helping others.","slug":"leafpool"}
  {"name":"Briarlight","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"briarlight"},
  {"name":"Rowanclaw","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"rowanclaw"},
  {"name":"Onestar","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"onestar"},
@@ -88,9 +88,9 @@ const CATS=[
  {"name":"Billystorm","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"billystorm"},
  {"name":"Dustpelt","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"dustpelt"},
  {"name":"Blackstar","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"blackstar"},
- {"name":"Firestar","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"firestar"},
+ {"name":"Firestar","clan":"ThunderClan / StarClan","rank":"Leader","eyes":"Green","coat":"Flame-coloured ginger tabby","traits":["Brave","Loyal","Compassionate","Determined"],"relationships":["Mate: Sandstorm","Friend: Graystripe"],"description":"A former house cat who finds a home among the forest Clans and grows into a respected leader.","slug":"firestar"}
  {"name":"Hollyleaf","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"hollyleaf"},
- {"name":"Ravenpaw","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"ravenpaw"},
+ {"name":"Ravenpaw","clan":"Formerly ThunderClan; later barn","rank":"Former apprentice","eyes":"Green","coat":"Black fur","traits":["Gentle","Nervous","Kind","Resilient"],"relationships":["Friends: Barley, Firestar"],"description":"A sensitive cat whose path takes him beyond the forest Clan life he first knew.","slug":"ravenpaw"}
  {"name":"Flametail","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"flametail"},
  {"name":"Longtail","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"longtail"},
  {"name":"Leopardstar","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"leopardstar"},
@@ -102,10 +102,10 @@ const CATS=[
  {"name":"Skywatcher","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"skywatcher"},
  {"name":"Whitestorm","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"whitestorm"},
  {"name":"Stonefur","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"stonefur"},
- {"name":"Bluestar","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"bluestar"},
+ {"name":"Bluestar","clan":"ThunderClan / StarClan","rank":"Leader; formerly deputy","eyes":"Blue","coat":"Blue-gray fur","traits":["Wise","Dignified","Protective","Strong-willed"],"relationships":["Mentor to several ThunderClan apprentices"],"description":"A respected ThunderClan leader remembered for her strength and dedication to her Clan.","slug":"bluestar"}
  {"name":"Crookedstar","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"crookedstar"},
  {"name":"Nightstar","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"nightstar"},
- {"name":"Yellowfang","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"yellowfang"},
+ {"name":"Yellowfang","clan":"ShadowClan / StarClan","rank":"Medicine cat","eyes":"Orange","coat":"Gray, broad-faced she-cat","traits":["Blunt","Caring","Experienced","Stubborn"],"relationships":["Former Clan: ShadowClan","Later serves ThunderClan"],"description":"A sharp-tongued but deeply caring medicine cat with extensive knowledge of herbs and healing.","slug":"yellowfang"}
  {"name":"Silverstream","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"silverstream"},
  {"name":"Lionheart","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"lionheart"},
  {"name":"Redtail","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"redtail"},
@@ -132,14 +132,14 @@ const CATS=[
  {"name":"Sun Shadow","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"sun-shadow"},
  {"name":"Lightning Tail","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"lightning-tail"},
  {"name":"Micah","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"micah"},
- {"name":"Gray Wing","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"gray-wing"},
+ {"name":"Gray Wing","clan":"Ancient cats / StarClan","rank":"Founder-era cat","eyes":"Blue","coat":"Gray tom","traits":["Patient","Compassionate","Protective","Wise"],"relationships":["Part of the ancient group whose journeys precede the modern Clans"],"description":"A thoughtful cat from the earliest days of the Clans.","slug":"gray-wing"}
  {"name":"Half Moon","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"half-moon"},
  {"name":"Turtle Tail","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"turtle-tail"},
  {"name":"Storm","clan":"StarClan","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"storm"},
  {"name":"Splashtail","clan":"The Place of No Stars","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"splashtail"},
  {"name":"Berryheart","clan":"The Place of No Stars","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"berryheart"},
  {"name":"Curlfeather","clan":"The Place of No Stars","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"curlfeather"},
- {"name":"Mapleshade","clan":"The Place of No Stars","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"mapleshade"},
+ {"name":"Mapleshade","clan":"The Place of No Stars","rank":"Dark Forest cat","eyes":"Green","coat":"Tortoiseshell-and-white she-cat","traits":["Vengeful","Determined","Manipulative"],"relationships":["Formerly associated with RiverClan"],"description":"A figure from Clan history whose story is best approached after the relevant novella.","slug":"mapleshade"}
  {"name":"One Eye","clan":"The Place of No Stars","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"one-eye"},
  {"name":"Stormfur","clan":"Tribe of Rushing Water","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"stormfur"},
  {"name":"Brook Where Small Fish Swim","clan":"Tribe of Rushing Water","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"brook-where-small-fish-swim"},
@@ -152,7 +152,7 @@ const CATS=[
  {"name":"Princess","clan":"None","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"princess"},
  {"name":"Smudge","clan":"None","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"smudge"},
  {"name":"Brightmorning","clan":"Unknown","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"brightmorning"},
- {"name":"Scourge","clan":"Unknown","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"scourge"},
+ {"name":"Scourge","clan":"Unknown / BloodClan","rank":"Former BloodClan leader","eyes":"Ice-blue","coat":"Small black tom with white paw tips","traits":["Fierce","Independent","Formidable"],"relationships":["Associated with BloodClan"],"description":"A fearsome cat associated with the Twolegplace group known as BloodClan.","slug":"scourge"}
  {"name":"Slash","clan":"Unknown","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"slash"},
  {"name":"Midnight","clan":"Unknown","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"midnight"},
  {"name":"Rock","clan":"Unknown","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"rock"},
@@ -162,7 +162,7 @@ const CATS=[
  {"name":"Darkstripe","clan":"Faded","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"darkstripe"},
  {"name":"Hawkfrost","clan":"Faded","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"hawkfrost"},
  {"name":"Brokenstar","clan":"Faded","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"brokenstar"},
- {"name":"Spottedleaf","clan":"Faded","rank":"","eyes":"","coat":"","traits":[],"relationships":[],"description":"Official Warrior Cats character record.","slug":"spottedleaf"}
+ {"name":"Spottedleaf","clan":"ThunderClan / StarClan","rank":"Medicine cat","eyes":"Amber (official profile does not specify)","coat":"Dappled brown tabby and white","traits":["Comforting","Devoted","Loving","Spiritual"],"relationships":["Siblings: Redtail, Willowpelt, Leopardfoot, Patchpelt","Important connection: Firestar"],"description":"A gentle medicine cat whose warmth and faith continue to guide cats through dreams and signs.","slug":"spottedleaf","favorite":true}
 ];
 const CAT_FILTERS=["All", "ThunderClan", "ShadowClan", "RiverClan", "WindClan", "SkyClan",
                "StarClan", "BloodClan", "Rogue", "Kittypet", "Ancient cats", "The Place of No Stars"];
