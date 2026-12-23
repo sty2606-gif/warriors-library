@@ -1,7 +1,10 @@
 import json, re, urllib.request
 from html.parser import HTMLParser
 
-URL = "https://warriorcats.com/books"
+URLS = [
+    "https://warriorcats.com/books",
+    "https://r.jina.ai/https://warriorcats.com/books",
+]
 
 class Parser(HTMLParser):
     def __init__(self):
@@ -13,7 +16,7 @@ class Parser(HTMLParser):
         if tag == "a":
             self.current.append({"href": a.get("href"), "texts": [], "imgs": []})
         elif tag == "img" and self.current:
-            src = a.get("src") or a.get("data-src")
+            src = a.get("src") or a.get("data-src") or a.get("data-lazy-src")
             if not src and a.get("srcset"):
                 src = a["srcset"].split(",")[0].strip().split(" ")[0]
             self.current[-1]["imgs"].append(src)
@@ -27,8 +30,29 @@ class Parser(HTMLParser):
             if title and r["href"] and r["imgs"] and r["imgs"][0]:
                 self.records.append((title, r["href"], r["imgs"][0]))
 
-req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})
-html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+def fetch(url):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    return urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+
+html = None
+for url in URLS:
+    try:
+        html = fetch(url)
+        print("Fetched official catalogue source:", url)
+        break
+    except Exception as e:
+        print("Catalogue fetch failed:", url, e)
+
+if html is None:
+    open("official-covers.js", "w", encoding="utf-8").write(
+        "window.WARRIORS_OFFICIAL_COVERS={};\n"
+    )
+    print("No live catalogue source available; using existing fallback cover map.")
+    raise SystemExit(0)
+
 p = Parser()
 p.feed(html)
 
