@@ -83,11 +83,11 @@ if html:
         try:
             page_html=fetch(page).decode("utf-8","ignore")
             exact=[]
-            for m in re.finditer(r'<img\\b[^>]*?\\balt=["\\']([^"\\']+)["\\'][^>]*>',page_html,re.I|re.S):
+            for m in re.finditer(r"""<img\b[^>]*?\balt=["']([^"']+)["'][^>]*>""",page_html,re.I|re.S):
                 if norm(m.group(1))==norm(name):
                     tag=m.group(0)
                     for key in ("src","data-src","data-lazy-src","data-original"):
-                        mm=re.search(r'\\b'+key+r'=["\\']([^"\\']+)["\\']',tag,re.I)
+                        mm=re.search(r"""\b"""+key+r"""=["']([^"']+)["']""",tag,re.I)
                         if mm: exact.append(absolute_image(mm.group(1)))
             exact=list(dict.fromkeys(exact))
             if exact:
