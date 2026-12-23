@@ -82,11 +82,25 @@ if html:
         page="https://warriorcats.com/books/"+slug(name)
         try:
             page_html=fetch(page).decode("utf-8","ignore")
-            pp=Parser(); pp.feed(page_html)
             exact=[]
+            # Prefer the page's OpenGraph image: the official book page exposes
+            # its primary cover there even when the visible card has no <img>.
+            for mm in re.finditer(r'<meta\\b[^>]*?(?:property|name)=["\\'](?:og:image|twitter:image)["\\'][^>]*?content=["\\']([^"\\']+)["\\'][^>]*>',page_html,re.I|re.S):
+                exact.append(absolute_image(mm.group(1)))
+            # Also support the attribute order used by some WordPress templates.
+            for mm in re.finditer(r'<meta\\b[^>]*?content=["\\']([^"\\']+)["\\'][^>]*?(?:property|name)=["\\'](?:og:image|twitter:image)["\\']',page_html,re.I|re.S):
+                exact.append(absolute_image(mm.group(1)))
+            pp=Parser(); pp.feed(page_html)
             for title,href,img in pp.records:
                 if norm(title)==norm(name):
                     exact.append(absolute_image(img))
+            # Last resort: collect image URLs from the page and choose cover-like
+            # WordPress uploads, excluding logos/icons.
+            if not exact:
+                for mm in re.finditer(r'<img\\b[^>]*?(?:src|data-src|data-lazy-src|data-original)=["\\']([^"\\']+)["\\'][^>]*>',page_html,re.I|re.S):
+                    u=absolute_image(mm.group(1))
+                    if "/wp-content/uploads/" in u.lower() and not re.search(r'(logo|icon|avatar|social)',u,re.I):
+                        exact.append(u)
             exact=list(dict.fromkeys(exact))
             if exact:
                 out_urls[name]=exact[0]
