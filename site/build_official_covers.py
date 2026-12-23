@@ -158,4 +158,14 @@ for name,url in out_urls.items():
 with open(os.path.join(SITE,"official-covers.js"),"w",encoding="utf-8") as f:
     f.write("window.WARRIORS_OFFICIAL_COVERS="+json.dumps(local,ensure_ascii=False,separators=(",",":"))+";\n")
 main={"Into the Wild","Fire and Ice","Forest of Secrets","Rising Storm","A Dangerous Path","The Darkest Hour","Midnight","Moonrise","Dawn","Starlight","Twilight","Sunset","The Sight","Dark River","Outcast","Eclipse","Long Shadows","Sunrise","The Fourth Apprentice","Fading Echoes","Night Whispers","Sign of the Moon","The Forgotten Warrior","The Last Hope","The Sun Trail","Thunder Rising","The First Battle","The Blazing Star","A Forest Divided","Path of Stars","The Apprentice's Quest","Thunder and Shadow","Shattered Sky","Darkest Night","River of Fire","The Raging Storm","Lost Stars","The Silent Thaw","Veil of Shadows","Darkness Within","The Place of No Stars","A Light in the Mist","River","Sky","Shadow","Thunder","Wind","Star","The Elders' Quest","Hidden Moon","Chasing Shadows","Guiding Light"}
-print("Matched catalogue books:",len(local)); print("Main-series matches:",sum(1 for x in main if x in local)); print("Resolved",len(out_urls),"cover URLs/candidates; bundled",len(local),"local cover images.")
+catalog_names=set()
+for collection in ("SUPER_EDITIONS","NOVELLA_COLLECTIONS","MANGA","GRAPHIC_NOVELS","FIELD_GUIDES","SPECIAL"):
+    match=re.search(r"const\\s+"+collection+r"\\s*=\\s*\\[(.*?)\\];",open(os.path.join(SITE,"data.js"),encoding="utf-8").read(),re.S)
+    if match:
+        catalog_names.update(re.findall(r'"((?:\\\\.|[^"\\\\])*)"',match.group(1)))
+missing_catalog=sorted(x for x in catalog_names if x not in local)
+print("Matched catalogue books:",len(local))
+print("Main-series matches:",sum(1 for x in main if x in local),"/",len(main))
+print("Non-main catalogue matches:",sum(1 for x in catalog_names if x in local),"/",len(catalog_names))
+print("Missing non-main catalogue books:",", ".join(missing_catalog) if missing_catalog else "none")
+print("Resolved",len(out_urls),"cover URLs/candidates; bundled",len(local),"local cover images.")
