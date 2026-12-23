@@ -10,14 +10,18 @@ class Parser(HTMLParser):
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=="a": self.current.append({"href":a.get("href"),"texts":[],"imgs":[]})
-        if self.current:
-            urls=[]
-            for k in ("src","data-src","data-lazy-src","data-original","data-image","data-cover","data-fallback-src"):
-                if a.get(k): urls.append(a[k])
-            if a.get("srcset"): urls += [x.strip().split(" ")[0] for x in a["srcset"].split(",") if x.strip()]
-            if a.get("style"): urls += re.findall(r"url\(['\"]?([^'\")]+)",a["style"],re.I)
-            if tag in ("img","source") and urls:
-                self.current[-1]["imgs"].append((urls,a.get("alt") or a.get("title") or a.get("data-alt") or ""))
+        urls=[]
+        for k in ("src","data-src","data-lazy-src","data-original","data-image","data-cover","data-fallback-src"):
+            if a.get(k): urls.append(a[k])
+        if a.get("srcset"): urls += [x.strip().split(" ")[0] for x in a["srcset"].split(",") if x.strip()]
+        if a.get("style"): urls += re.findall(r"url\(['\"]?([^'\")]+)",a["style"],re.I)
+        if tag in ("img","source") and urls:
+            alt=a.get("alt") or a.get("title") or a.get("data-alt") or ""
+            href=self.current[-1]["href"] if self.current and self.current[-1]["href"] else ""
+            for image_url in dict.fromkeys(urls):
+                if alt: self.records.append((alt,href,image_url))
+            if self.current:
+                self.current[-1]["imgs"].append((urls,alt))
     def handle_data(self,data):
         if self.current and data.strip(): self.current[-1]["texts"].append(data.strip())
     def handle_endtag(self,tag):
@@ -99,9 +103,11 @@ if html:
             for val in mp.images:
                 exact.append(absolute_image(val))
             pp=Parser(); pp.feed(page_html)
-            for title,href,img in pp.records:
-                if norm(title)==norm(name):
-                    exact.append(absolute_image(img))
+            page_title_images=[absolute_image(img) for title,href,img in pp.records if norm(title)==norm(name)]
+            if page_title_images:
+                # The front-cover element follows the wide header artwork, so
+                # prioritize the last title-matched image and its lazy variants.
+                exact=page_title_images[::-1]+exact
             # The official page places its hero artwork links BEFORE the H1.
             # The first upload is often a wide banner; the last upload before
             # the book title is the actual front cover shown on the book page.
