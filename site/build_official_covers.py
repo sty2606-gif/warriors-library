@@ -105,13 +105,13 @@ if html:
             # The official page places its hero artwork links BEFORE the H1.
             # The first upload is often a wide banner; the last upload before
             # the book title is the actual front cover shown on the book page.
-            h1_match=re.search(r"<h1\\b",page_html,re.I)
+            h1_match=re.search(r"<h1\b",page_html,re.I)
             hero_html=page_html[:h1_match.start()] if h1_match else page_html
             hero_media=[]
-            href_pattern=re.compile(r"""href\\s*=\\s*["'](https?://warriorcats\\.com/wp-content/uploads/[^"']+\\.(?:png|jpe?g|webp))(?:\\?[^"']*)?["']""",re.I)
+            href_pattern=re.compile(r"""href\s*=\s*["'](https?://warriorcats\.com/wp-content/uploads/[^"']+\.(?:png|jpe?g|webp))(?:\?[^"']*)?["']""",re.I)
             for media_url in href_pattern.findall(hero_html):
                 hero_media.append(media_url)
-            relative_pattern=re.compile(r"""href\\s*=\\s*["'](/wp-content/uploads/[^"']+\\.(?:png|jpe?g|webp))(?:\\?[^"']*)?["']""",re.I)
+            relative_pattern=re.compile(r"""href\s*=\s*["'](/wp-content/uploads/[^"']+\.(?:png|jpe?g|webp))(?:\?[^"']*)?["']""",re.I)
             for media_url in relative_pattern.findall(hero_html):
                 hero_media.append(absolute_image(media_url))
             hero_media=list(dict.fromkeys(hero_media))
