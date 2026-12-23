@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warriors Library — Collection Archive & Cat Pokédex</title>
+<meta name="description" content="A fan-made Warriors Library for tracking books and exploring a searchable Warriors cat Pokédex.">
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--line:#1d3852;--text:#eef6ff;--muted:#9fb4c9;--cyan:#42d9ff;--gold:#f4c95d;--danger:#ff7d8a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#123250 0,#07111f 40%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:48px 20px 32px;max-width:1180px;margin:auto}h1{font-size:clamp(36px,6vw,64px);line-height:1;margin:0 0 14px}h2{margin:0 0 12px}.accent{color:var(--cyan)}.sub{color:var(--muted);max-width:720px;font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:#07111fe8;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.navin{max-width:1180px;margin:auto;padding:10px 20px;display:flex;gap:8px;overflow:auto}
+button,.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:10px 14px;cursor:pointer}.tab.active,button:hover{border-color:var(--cyan);background:var(--panel2)}
+main{max-width:1180px;margin:auto;padding:24px 20px 70px}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:18px;margin-bottom:24px}.card{background:linear-gradient(145deg,#10243a,#0b1828);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 50px #0003}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:16px;background:#071421;border:1px solid var(--line);border-radius:12px}.stat b{display:block;font-size:25px;color:var(--gold)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.search{flex:1;min-width:220px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#071421;color:var(--text);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.book,.cat{background:#0b1929;border:1px solid var(--line);border-radius:14px;padding:16px}.book h3,.cat h3{margin:0 0 6px}.meta{color:var(--muted);font-size:13px}.book button{margin-top:12px;width:100%}.owned{border-color:var(--gold);box-shadow:inset 0 0 0 1px #f4c95d33}
+.badge{display:inline-block;padding:4px 8px;border-radius:99px;background:#14334a;color:var(--cyan);font-size:12px;margin:3px 3px 0 0}.gold{color:var(--gold)}
+.panel{display:none}.panel.active{display:block}.empty{color:var(--muted);padding:25px;text-align:center}
+footer{border-top:1px solid var(--line);padding:25px 20px;color:var(--muted);text-align:center}a{color:var(--cyan)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="gold">🐾 FAN-MADE ARCHIVE</div>
+  <h1>Warriors <span class="accent">Library</span></h1>
+  <p class="sub">A personal-style collection tracker and searchable Warriors cat archive, built for fans. Your collection is saved in your browser — no account required.</p>
+</header>
+<nav><div class="navin">
+  <button class="tab active" data-tab="books">📚 Library</button>
+  <button class="tab" data-tab="dex">🐾 Cat Pokédex</button>
+  <button class="tab" data-tab="about">ℹ️ About</button>
+</div></nav>
+<main>
+<section id="books" class="panel active">
+  <div class="hero">
+    <div class="card"><h2>Build your shelf</h2><p class="sub">Search the catalogue and tap <b>Have it</b> to track what you own. Progress is stored locally on this device.</p><div class="stats"><div class="stat"><b id="bookCount">0</b> books</div><div class="stat"><b id="ownedCount">0</b> owned</div><div class="stat"><b id="percent">0%</b> complete</div></div></div>
+    <div class="card"><h2>Official Warriors</h2><p class="sub">Use the official site for author news, releases and canon information.</p><a href="https://warriorcats.com/" target="_blank" rel="noopener">Open Warrior Cats ↗</a></div>
+  </div>
+  <div class="card">
+    <div class="controls"><input id="bookSearch" class="search" placeholder="Search books…"><select id="bookFilter" class="search" style="max-width:230px"><option value="all">All books</option><option value="owned">Owned</option><option value="missing">Not owned</option></select></div>
+    <div id="booksGrid" class="grid"></div>
+  </div>
+</section>
+
+<section id="dex" class="panel">
+  <div class="card">
+    <h2>🐾 Warriors Cat Pokédex</h2><p class="sub">Search profiles by name, Clan, rank, coat, or traits.</p>
+    <div class="controls"><input id="catSearch" class="search" placeholder="Search cats…"><select id="catFilter" class="search" style="max-width:230px"><option value="all">All cats</option></select></div>
+    <div id="catsGrid" class="grid"></div>
+  </div>
+</section>
+
+<section id="about" class="panel">
+  <div class="card">
+    <h2>About Warriors Library</h2>
+    <p>This is a fan-made project. The public catalogue is based on the verified starter catalogue used by the desktop Warriors Library app.</p>
+    <p>It does not replace the books or the official Warriors website, and it is not affiliated with or endorsed by the Warriors copyright holders.</p>
+    <h3>Found an error?</h3>
+    <p>Send a report without needing to contact the creator directly:</p>
+    <a href="mailto:REPLACE_WITH_YOUR_EMAIL?subject=Warriors%20Library%20Report">📩 Report an error</a>
+    <p class="meta" style="margin-top:12px">The report address will be configured before the public launch.</p>
+  </div>
+</section>
+</main>
+<footer>Warriors Library • Fan-made project • <a href="https://warriorcats.com/" target="_blank" rel="noopener">Warrior Cats official site</a></footer>
+<script src="data.js"></script>
+<script>
+const key='warriorsLibraryOwnedV1';
+let owned=JSON.parse(localStorage.getItem(key)||'[]');
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function save(){localStorage.setItem(key,JSON.stringify(owned))}
+function renderBooks(){
+ const q=document.getElementById('bookSearch').value.toLowerCase(), f=document.getElementById('bookFilter').value;
+ const list=BOOKS.filter(b=>{const text=JSON.stringify(b).toLowerCase();return text.includes(q)&&(f==='all'||(f==='owned'?owned.includes(b.id||b.title):!owned.includes(b.id||b.title)))});
+ document.getElementById('booksGrid').innerHTML=list.length?list.map(b=>{const id=b.id||b.title,has=owned.includes(id);return '<article class="book '+(has?'owned':'')+'"><h3>'+esc(b.title||b.name)+'</h3><div class="meta">'+esc(b.series||b.category||'Warriors')+'</div><button data-book="'+encodeURIComponent(id)+'">'+(has?'✓ Have it':'＋ Have it')+'</button></article>'}).join(''):'<div class="empty">No books found.</div>';
+ document.getElementById('bookCount').textContent=BOOKS.length;document.getElementById('ownedCount').textContent=owned.length;document.getElementById('percent').textContent=(BOOKS.length?Math.round(owned.length/BOOKS.length*100):0)+'%';
+ document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{const id=decodeURIComponent(b.dataset.book);owned=owned.includes(id)?owned.filter(x=>x!==id):[...owned,id];save();renderBooks()});
+}
+function renderCats(){
+ const q=document.getElementById('catSearch').value.toLowerCase(),f=document.getElementById('catFilter').value;
+ const list=CATS.filter(c=>{const text=JSON.stringify(c).toLowerCase();return text.includes(q)&&(f==='all'||String(c.clan||'').includes(f))});
+ document.getElementById('catsGrid').innerHTML=list.length?list.map(c=>'<article class="cat"><h3>'+esc(c.name)+'</h3><div class="meta">'+esc(c.clan||'')+' • '+esc(c.rank||'')+'</div><p>'+esc(c.description||'')+'</p><div>'+[...(c.traits||[])].map(t=>'<span class="badge">'+esc(t)+'</span>').join('')+'</div><p class="meta"><b>Eyes:</b> '+esc(c.eyes||'Not listed')+'<br><b>Coat:</b> '+esc(c.coat||'Not listed')+'</p></article>').join(''):'<div class="empty">No cats found.</div>';
+}
+const clans=[...new Set(CATS.map(c=>c.clan).filter(Boolean))].sort();document.getElementById('catFilter').innerHTML='<option value="all">All cats</option>'+clans.map(c=>'<option>'+esc(c)+'</option>').join('');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active')});
+document.getElementById('bookSearch').oninput=renderBooks;document.getElementById('bookFilter').onchange=renderBooks;document.getElementById('catSearch').oninput=renderCats;document.getElementById('catFilter').onchange=renderCats;
+renderBooks();renderCats();
+</script>
+</body>
+</html>
