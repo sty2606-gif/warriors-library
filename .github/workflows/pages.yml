@@ -28,6 +28,8 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Fetch current official catalogue covers
+        run: python3 site/build_official_covers.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: './site'
