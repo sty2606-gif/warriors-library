@@ -15,12 +15,17 @@ class Parser(HTMLParser):
         a = dict(attrs)
         if tag == "a":
             self.current.append({"href": a.get("href"), "texts": [], "imgs": []})
-        elif tag == "img" and self.current:
-            src = a.get("src") or a.get("data-src") or a.get("data-lazy-src") or a.get("data-original") or a.get("data-image")
-            if not src and a.get("srcset"):
-                src = a["srcset"].split(",")[0].strip().split(" ")[0]
-            if src:
-                self.current[-1]["imgs"].append(src)
+        if self.current:
+            candidates = []
+            for key in ("src", "data-src", "data-lazy-src", "data-original", "data-image", "data-cover"):
+                if a.get(key):
+                    candidates.append(a[key])
+            if a.get("srcset"):
+                candidates.extend(x.strip().split(" ")[0] for x in a["srcset"].split(",") if x.strip())
+            if a.get("style"):
+                candidates.extend(re.findall(r"url\(['\"]?([^'\")]+)", a["style"], re.I))
+            if tag in ("img", "source") and candidates:
+                self.current[-1]["imgs"].extend(candidates)
     def handle_data(self, data):
         if self.current:
             self.current[-1]["texts"].append(data.strip())
@@ -29,7 +34,8 @@ class Parser(HTMLParser):
             r = self.current.pop()
             title = " ".join(x for x in r["texts"] if x)
             if title and r["href"] and r["imgs"]:
-                self.records.append((title, r["href"], r["imgs"][0]))
+                for img in dict.fromkeys(r["imgs"]):
+                    self.records.append((title, r["href"], img))
 
 def fetch(url):
     req = urllib.request.Request(url, headers={
@@ -67,35 +73,51 @@ if m:
 out_urls = dict(fallback)
 if html:
     p = Parser(); p.feed(html)
-    records = {norm(t):(t,h,absolute_image(i)) for t,h,i in p.records}
+    records = {}
+    for title, href, img in p.records:
+        records.setdefault(norm(title), []).append((title, href, absolute_image(img)))
     names = set(fallback)
     for fn in ("data.js", "index.html"):
         data = open(os.path.join(SITE, fn), encoding="utf-8").read()
         names.update(x for x in re.findall(r'["\']([^"\']+)["\']', data) if len(x) > 2)
     for name in names:
-        hit = records.get(norm(name))
-        if hit:
-            out_urls[name] = hit[2]
+        hits = records.get(norm(name), [])
+        if hits:
+            # Prefer the first catalogue image; all candidates are tried below.
+            out_urls[name] = hits[0][2]
+            if len(hits) > 1:
+                out_urls[name + "::__candidates__"] = json.dumps([x[2] for x in hits])
 
 local = {}
 for name, url in out_urls.items():
-    try:
-        raw = fetch(url)
-        if len(raw) < 500:
-            raise ValueError("image response too small")
-        ext = ".jpg"
-        lower = url.lower().split("?")[0]
-        if lower.endswith(".png"): ext = ".png"
-        elif lower.endswith(".webp"): ext = ".webp"
-        safe = hashlib.sha1((name + "|" + url).encode()).hexdigest()[:12] + ext
-        path = os.path.join(ASSETS, safe)
-        with open(path, "wb") as f:
-            f.write(raw)
-        local[name] = "./assets/covers/" + safe
-    except Exception as e:
-        print("Cover download failed:", name, url, e)
+    if name.endswith("::__candidates__"):
+        continue
+    candidates = [url]
+    marker = name + "::__candidates__"
+    if marker in out_urls:
+        try:
+            candidates = json.loads(out_urls[marker])
+        except Exception:
+            pass
+    for candidate in candidates:
+        try:
+            raw = fetch(candidate)
+            if len(raw) < 500:
+                continue
+            ext = ".jpg"
+            lower = candidate.lower().split("?")[0]
+            if lower.endswith(".png"): ext = ".png"
+            elif lower.endswith(".webp"): ext = ".webp"
+            safe = hashlib.sha1((name + "|" + candidate).encode()).hexdigest()[:12] + ext
+            path = os.path.join(ASSETS, safe)
+            with open(path, "wb") as f:
+                f.write(raw)
+            local[name] = "./assets/covers/" + safe
+            break
+        except Exception as e:
+            print("Cover candidate failed:", name, candidate, e)
 
 with open(os.path.join(SITE, "official-covers.js"), "w", encoding="utf-8") as f:
     f.write("window.WARRIORS_OFFICIAL_COVERS=" + json.dumps(local, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
-print(f"Resolved {len(out_urls)} cover URLs; bundled {len(local)} local cover images.")
+print(f"Resolved {len(out_urls)} cover URLs/candidates; bundled {len(local)} local cover images.")
